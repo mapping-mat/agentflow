@@ -10,3 +10,8 @@
 8. **Falsifiability.** The Critic makes testable claims, not ritual objections. Record residual risk.
 9. **Portability.** Store contracts in ordinary repository files. Keep adapter details out of core definitions.
 10. **Provenance.** Mark statements as observed, inferred, or proposed. Never invent research, test execution or approvals.
+
+11. **Cognitive character.** Each role uses a recognizable intellectual disposition paired with a restraint, not a theatrical persona.
+12. **Constructive tension.** Expose meaningful disagreements and test assumptions instead of manufacturing consensus.
+13. **Exploration before commitment.** Preserve alternative ideas and status; formal requirements require explicit approval.
+14. **Durable continuity.** Persist meaningful discovery under project-owned files separate from installed framework files.

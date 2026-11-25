@@ -18,6 +18,11 @@ A developer interacts with one continuous assistant to move from a problem to te
 | EXP-AF-011 | Developer | First conversational turn | Activation immediately leads into a useful dialogue | Actual Codex test: after activation and read-only inspection, first response includes context and a specific intake question, not merely state |
 | EXP-AF-012 | Developer | Resume conversational turn | Resume continues the conversation | Actual Codex test: after resume, reply reflects verified checkpoint and asks the next question or continues authorized work |
 
+| EXP-AF-013 | Developer | Discovery conversation | Explore without forced premature narrowing | Live scenario accepts reframing and distinguishes hypotheses from user commitments |
+| EXP-AF-014 | Developer | Persistent workspace | Resume from accurate discovery | Active session maintains a living record, and a new session reloads it |
+| EXP-AF-015 | Developer | Synthesis checkpoint | Control when exploration becomes proposed specification | Conductor offers synthesis, further exploration, or targeted investigation without automatic approval |
+| EXP-AF-016 | Developer | Multidisciplinary perspectives | Experience constructive disagreements without fake independence | Live conversation exposes a relevant tradeoff and feasible next action |
+
 ## Interface language
 - Entry: "Activate AgentFlow" (must transition directly to a substantive question or authorized next action in the same response).
 - Progress: one-sentence current phase and next meaningful decision, not nine status updates.
