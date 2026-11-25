@@ -1,33 +1,50 @@
 # AgentFlow v0.2 — experience-first Conductor prototype
 
-**Status:** design-stage and testable local bootstrap; not a continuously running or independently verified autonomous development system.
+**Status:** design-stage guided workflow, not a continuously running or independently verified autonomous engineering system.
 
-AgentFlow is a portable, contract-first, experience-driven and evidence-driven engineering methodology. Codex inside VS Code is the initial guided runtime, OpenClaw a secondary target, and tool-independent orchestration a long-term goal.
+AgentFlow provides a single developer-facing Conductor coordinating the Visionary, Experience Designer, Architect, Planner, Orchestrator, Adjudicator, Critic, Tactician and Tester. The Experience Designer covers GUI, CLI, API, SDK, conversational, background and agent-first interactions.
 
-## The developer-facing principle
-**One AgentFlow, not nine manually invoked specialists.** The Conductor guides discovery, experience design, architecture, planning, implementation and verification. The Experience Designer encompasses GUI, CLI, API, SDK, conversational and agent-first interaction flows.
+## Recommended: one-command initialization
 
-## Build a copyable bootstrap
-```bash
+Clone the AgentFlow source once and install its local editable command:
+
+```powershell
+git clone https://github.com/mapping-mat/agentflow.git
+cd agentflow
+python -m pip install -e .
+```
+
+Open a terminal in **your application project**:
+
+```powershell
+agentflow init --dry-run
+agentflow init
+```
+
+The installed CLI reads the adjacent AgentFlow source checkout; keep that checkout available. If `agentflow` is not on PATH, call the script explicitly:
+
+```powershell
+python C:\path\to\agentflow\scripts\install.py init --project .
+```
+
+This initializes **only** `.agentflow/` and `AGENTS.md`. If `AGENTS.md` exists, the installer **appends** a clearly marked bootstrap section and keeps all existing text. It refuses to overwrite any existing `.agentflow/`; rerunning `init` is intentionally a safe refusal, not an upgrade. The install does not activate AgentFlow or execute coding work.
+
+Start a new Codex session in the application directory and say **"Activate AgentFlow"**. Use "Pause AgentFlow", "Resume AgentFlow", or "Deactivate AgentFlow" as needed. The state is persisted in `.agentflow/state.json`. This is not a background process.
+
+## Alternative: manually build and copy
+```powershell
 python scripts/build_bundle.py --output ./dist/agentflow-bundle
+```
+
+Copy the output `.agentflow/` into the project. Copy the generated root `AGENTS.md` if absent; otherwise carefully merge instructions instead of overwriting. The bundle builder never modifies your application.
+
+## Test and review
+```powershell
 python -m unittest discover -s tests -v
 python scripts/validate.py --self-test
 ```
-The distribution has exactly `AGENTS.md` and `.agentflow/` at its root. Copy `.agentflow/` into a target repository and copy or carefully merge the root `AGENTS.md`. **Do not overwrite existing project guidance.** No user repository is modified by the builder.
 
-In a Codex session say **"Activate AgentFlow"**. Later use "Pause AgentFlow", "Resume AgentFlow", or "Deactivate AgentFlow". State is persisted in `.agentflow/state.json`; this is *not* background execution or a permission boundary.
+See `core/CONDUCTOR.md`, `core/CONDUCTOR_EXPERIENCE.md`, `docs/V0_2_CONDUCTOR_DESIGN.md`, and `adapters/codex/README.md`.
 
-See `core/CONDUCTOR.md`, `core/CONDUCTOR_EXPERIENCE.md` and `docs/V0_2_CONDUCTOR_DESIGN.md`.
-
-## Source layout
-- `.agents/skills/`: nine canonical, role-specific skills.
-- `.codex/agents/`: optional native Codex worker/tester/critic profiles.
-- `bootstrap/`: root instructions for zero-install, two-entry distribution.
-- `core/`: portable role authority, experience standard, lifecycle, contracts and templates.
-- `scripts/build_bundle.py`: creates a deployable copy without touching application repositories.
-- `scripts/conductor_state.py`: validates and persists activation, pause, resume, deactivation and phase.
-- `tests/`: contract and bootstrap tests.
-- `adapters/`: optional platform-native enhancements, not the core source of truth.
-
-## Critical limitations
-Native subagents are not automatically installed by copying only the two root entries. Prompts are not enforcement. AgentFlow needs actual Codex and OpenClaw tests; task evidence is not cryptographically verified; file-based controller declarations are not locks; no automatic merge, deployment or privileged tool execution is authorized.
+## Limitations
+Copying the bootstrap does not install native Codex subagents or guarantee prompt execution. OpenClaw requires separate workspace configuration. File-backed mode is not process persistence or a distributed lock. The contract validator does not authenticate external evidence. No implicit merge, deployment, elevated tool access, or release authorization.

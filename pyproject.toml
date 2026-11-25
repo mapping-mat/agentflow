@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentflow-local"
+version = "0.2.1"
+description = "Local one-command installer for the AgentFlow development workflow"
+requires-python = ">=3.9"
+
+[project.scripts]
+agentflow = "agentflow_cli:main"
+
+[tool.setuptools]
+py-modules = ["agentflow_cli"]
+
+# This is deliberately an editable-source installation only.
+# The CLI resolves templates from the adjacent cloned source repository.
