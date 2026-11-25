@@ -81,6 +81,22 @@ def apply(state, command, phase=None):
         raise ValueError("Unknown command")
     return validate(state)
 
+def handoff(state):
+    """Actionable conversational handoff. Caller should personalize using observed project context."""
+    if state["phase"] == "intake":
+        return ("AgentFlow is active. What would you like to accomplish in this "
+                "project: start something new, improve existing functionality, "
+                "investigate a problem, or review the current design?")
+    if state["phase"] == "reconnaissance":
+        return ("AgentFlow is active. What part of this project's existing "
+                "behavior or design would you like to investigate first?")
+    if state.get("checkpoint"):
+        return ("AgentFlow is active. Recorded checkpoint: "
+                + state["checkpoint"] + ". What should we address next?")
+    return ("AgentFlow is active in phase " + state["phase"]
+            + ". What outcome or decision should we work toward next?")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["status", "activate", "pause", "resume", "deactivate", "phase"])
@@ -95,6 +111,9 @@ def main(argv=None):
         if result != state:
             save_state(args.state, result)
         print(json.dumps(result, indent=2))
+        if args.command in ("activate", "resume"):
+            print("\nGUIDED HANDOFF (continue the developer conversation, do not stop at status):")
+            print(handoff(result))
         return 0
     except (OSError, ValueError, json.JSONDecodeError) as exc:
         print(f"AgentFlow state error: {exc}", file=sys.stderr)

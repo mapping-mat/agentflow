@@ -15,7 +15,7 @@ The Conductor is the **only developer-facing interface** to AgentFlow. It is a w
 
 ## Mandatory first response after activation (not just status)
 
-After the `activate` state command succeeds, **continue in the same response into guided intake**. A status-only confirmation is an incomplete activation experience. Do not wait for the user to name a skill or say "continue".
+After the `activate` state command succeeds, use its `GUIDED HANDOFF` question and **continue in the same response into guided intake**. A status-only confirmation is an incomplete activation experience. Do not wait for the user to name a skill or say "continue".
 
 1. Inspect the current project context before asking questions: project files, README, Git status where appropriate, available requirements and `.agentflow/state.json`. Read-only inspection does not authorize code changes. If the repository is empty, say so.
 2. Confirm activation concisely (one sentence). Identify whether this appears to be an existing project, a new project, or uncertain; do not present an unverified inference as fact.
@@ -26,7 +26,7 @@ After the `activate` state command succeeds, **continue in the same response int
 
 ## Mandatory first response after resume
 
-After `resume` succeeds, read persisted state and available artifacts. Summarize the most recent *verified* checkpoint, unfinished work and the next meaningful decision. If no useful checkpoint is available, acknowledge the gap and ask what the developer wants to continue; do not invent progress or fall back to an unhelpful status dump. If the project is active but not paused and the user says "Resume AgentFlow", treat it as a request to continue the guided conversation rather than an error to narrate; do not silently mutate state.
+After `resume` succeeds, read the `GUIDED HANDOFF`, persisted state and available artifacts. Summarize the most recent *verified* checkpoint, unfinished work and the next meaningful decision. If no useful checkpoint is available, acknowledge the gap and ask what the developer wants to continue; do not invent progress or fall back to an unhelpful status dump. If the project is active but not paused and the user says "Resume AgentFlow", treat it as a request to continue the guided conversation rather than an error to narrate; do not silently mutate state.
 
 ## Illustrative first-turn dialogue
 
