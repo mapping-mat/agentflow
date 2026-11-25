@@ -39,3 +39,5 @@ Visionary, Experience Designer, and Architect must iterate as a triad. Experienc
 - Reject fake proof; existing contract validator remains intentionally partial.
 - Run `python -m unittest discover -s tests -v` and `python scripts/validate.py --self-test`.
 - Gate approval on a scripted walkthrough and developer acceptance; do not call this autonomous orchestration.
+
+The builder rewrites installed skill references from `core/` to `.agentflow/core/` to retain their meaning outside the source repository.

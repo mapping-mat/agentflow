@@ -23,6 +23,10 @@ def build(output):
     shutil.copy2(ROOT / "bootstrap" / "README.md", bundle / "README.md")
     shutil.copytree(ROOT / "core", bundle / "core")
     shutil.copytree(ROOT / ".agents" / "skills", bundle / "roles")
+    # Installed bundle paths differ from canonical source paths.
+    for skill in (bundle / "roles").glob("af-*/SKILL.md"):
+        source = skill.read_text(encoding="utf-8")
+        skill.write_text(source.replace("`core/", "`.agentflow/core/"), encoding="utf-8")
     scripts = bundle / "scripts"
     scripts.mkdir()
     shutil.copy2(ROOT / "scripts" / "conductor_state.py", scripts / "conductor_state.py")

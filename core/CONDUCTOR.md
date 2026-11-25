@@ -40,7 +40,7 @@ The Conductor is the **only developer-facing interface** to AgentFlow. It is a w
 - **Planner**: owns task contracts, not acceptance.
 - **Orchestrator**: owns dispatch, not acceptance.
 - **Adjudicator**: judges evidence, not code authoring or release.
-- **Critic / Tester / Tactician**: bounded specialist duties under `core/ROLE_AUTHORITY.md`.
+- **Critic / Tester / Tactician**: bounded specialist duties under `.agentflow/core/ROLE_AUTHORITY.md`.
 
 ## Honest limitations
 This document instructs a model; it cannot guarantee activation recognition, automatic tool calls, uninterrupted background execution, independent contexts, or sandbox enforcement. Codex sessions end. OpenClaw sessions have their own lifecycle. Only a durable state file and explicit resume guidance persist across sessions.
