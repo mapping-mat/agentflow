@@ -46,5 +46,11 @@ python scripts/validate.py --self-test
 
 See `core/CONDUCTOR.md`, `core/CONDUCTOR_EXPERIENCE.md`, `docs/V0_2_CONDUCTOR_DESIGN.md`, and `adapters/codex/README.md`.
 
+## Cognitive character and living discovery
+
+The nine roles and Conductor now have behavioral dispositions, collaboration tensions and counterbalances. See `core/COGNITIVE_CHARACTER.md`, `core/DISCOVERY_CONTINUITY.md` and `docs/BEHAVIORAL_EVALUATION.md`. The Conductor should update `.agentflow/workspace/` after meaningful discovery changes without user reminders. Existing `.agentflow/discovery.md` must be preserved.
+
+These are **instruction-driven behaviors**, not guarantees of compliance or independent agents. Existing installs require a carefully reviewed update that preserves project state and artifacts; `agentflow init` intentionally does not perform upgrades.
+
 ## Limitations
 Copying the bootstrap does not install native Codex subagents or guarantee prompt execution. OpenClaw requires separate workspace configuration. File-backed mode is not process persistence or a distributed lock. The contract validator does not authenticate external evidence. No implicit merge, deployment, elevated tool access, or release authorization.
