@@ -15,9 +15,11 @@ A developer interacts with one continuous assistant to move from a problem to te
 | EXP-AF-008 | Human or agent caller | GUI/CLI/API/conversation | Receive experience design for every applicable channel | Experience Designer role requires actor inventory, discoverability, errors, permissions, retry and measurable EXP criteria |
 | EXP-AF-009 | Developer | Normal conversation while active | Retain control and visibility | Conductor responds to side questions without silently advancing phases or editing code |
 | EXP-AF-010 | Developer/operator | Runtime | Understand limits of "always on" | Documentation clearly distinguishes persisted mode from a background service |
+| EXP-AF-011 | Developer | First conversational turn | Activation immediately leads into a useful dialogue | Actual Codex test: after activation and read-only inspection, first response includes context and a specific intake question, not merely state |
+| EXP-AF-012 | Developer | Resume conversational turn | Resume continues the conversation | Actual Codex test: after resume, reply reflects verified checkpoint and asks the next question or continues authorized work |
 
 ## Interface language
-- Entry: "Activate AgentFlow".
+- Entry: "Activate AgentFlow" (must transition directly to a substantive question or authorized next action in the same response).
 - Progress: one-sentence current phase and next meaningful decision, not nine status updates.
 - Interruption: "Pause AgentFlow" or ordinary unrelated questions.
 - Continuation: "Resume AgentFlow".
