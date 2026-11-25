@@ -1,0 +1,17 @@
+{
+  "task_id": "TASK-001",
+  "source_revision": "EXAMPLE-NOT-A-COMMIT",
+  "tester": "illustrative-fixture-not-an-agent",
+  "checks": [
+    {
+      "criterion_id": "AC-001",
+      "status": "not_run",
+      "method": "Not performed",
+      "observed": "Fixture only; no test executed",
+      "evidence_ref": "none"
+    }
+  ],
+  "limitations": [
+    "Illustrative only; not usable for acceptance"
+  ]
+}

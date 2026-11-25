@@ -1,0 +1,10 @@
+{
+  "project_id": "FICTIONAL",
+  "phase": "co_design",
+  "controller": null,
+  "task_ids": [
+    "TASK-001"
+  ],
+  "approval_refs": [],
+  "notes": "Training fixture; no active controller"
+}

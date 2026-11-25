@@ -1,0 +1,14 @@
+{
+  "task_id": "TASK-001",
+  "source_revision": "EXAMPLE-NOT-A-COMMIT",
+  "decision": "escalated",
+  "reviewer": "illustrative-fixture-not-an-agent",
+  "evidence_refs": [
+    "examples/fictional-contract/evidence.json"
+  ],
+  "rationale": "No executed verification or human approval exists",
+  "unresolved_findings": [
+    "Acceptance evidence missing"
+  ],
+  "human_release_approval": false
+}

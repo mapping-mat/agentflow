@@ -1,0 +1,31 @@
+{
+  "id": "TASK-001",
+  "title": "Define a read-only status response contract",
+  "status": "draft",
+  "source_revision": "EXAMPLE-NOT-A-COMMIT",
+  "requirement_ids": [
+    "REQ-001"
+  ],
+  "experience_ids": [
+    "EXP-001"
+  ],
+  "dependencies": [],
+  "constraints": [
+    "Fictional training exercise only; no code changes"
+  ],
+  "allowed_paths": [],
+  "acceptance_criteria": [
+    {
+      "id": "AC-001",
+      "expected": "A caller receives machine-readable status and failure category",
+      "verification_method": "Review proposed response examples and simulate invalid input"
+    }
+  ],
+  "risk_tier": "low",
+  "approved_by": null,
+  "notes": "Example, not approved for real execution",
+  "experience_impact": {
+    "scope": "affected",
+    "rationale": "Machine callers must interpret the new status response safely."
+  }
+}

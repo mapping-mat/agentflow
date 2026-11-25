@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentFlow Project State v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project_id",
+    "phase",
+    "controller",
+    "task_ids"
+  ],
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "enum": [
+        "intake",
+        "reconnaissance",
+        "co_design",
+        "architecture",
+        "plan",
+        "execute",
+        "verify",
+        "accept",
+        "release",
+        "observe"
+      ]
+    },
+    "controller": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "platform",
+        "owner"
+      ],
+      "properties": {
+        "platform": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "string"
+        }
+      }
+    },
+    "task_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^TASK-[0-9]{3,}$"
+      },
+      "uniqueItems": true
+    },
+    "approval_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}
