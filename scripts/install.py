@@ -7,6 +7,7 @@ import shutil
 import tempfile
 
 from build_bundle import build
+from upgrade import upgrade
 
 BEGIN = "<!-- AgentFlow bootstrap BEGIN -->"
 END = "<!-- AgentFlow bootstrap END -->"
@@ -59,13 +60,23 @@ def install(project, dry_run=False):
     return f"Installed AgentFlow in {project}. Start a new Codex conversation and say: Activate AgentFlow"
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Install AgentFlow bootstrap into a project")
-    parser.add_argument("command", choices=["init"], help="Initialize the project without activation")
+    parser = argparse.ArgumentParser(description="Initialize or safely upgrade AgentFlow in a project")
+    parser.add_argument("command", choices=["init", "upgrade"], help="Initialize a new project or upgrade an existing installation")
     parser.add_argument("--project", type=Path, default=Path.cwd(), help="Target project directory (default: current directory)")
     parser.add_argument("--dry-run", action="store_true", help="Inspect intended changes without writing")
+    parser.add_argument("--accept-legacy", action="store_true", help="Opt in to replacing framework files from pre-manifest installations; backup retained")
+    parser.add_argument("--accept-modified", action="store_true", help="Opt in to replacing locally modified framework files; backup retained")
     args = parser.parse_args(argv)
     try:
-        print(install(args.project, dry_run=args.dry_run))
+        if args.command == "init":
+            if args.accept_legacy or args.accept_modified:
+                raise ValueError("--accept-legacy and --accept-modified are upgrade-only options")
+            result = install(args.project, dry_run=args.dry_run)
+        else:
+            result = upgrade(args.project, dry_run=args.dry_run,
+                             accept_legacy=args.accept_legacy,
+                             accept_modified=args.accept_modified)
+        print(result)
         return 0
     except (OSError, ValueError, RuntimeError) as exc:
         parser.exit(2, f"AgentFlow install error: {exc}\n")

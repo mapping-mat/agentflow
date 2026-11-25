@@ -9,3 +9,6 @@ Start a Codex conversation in that repository and say **"Activate AgentFlow"**. 
 Bundled role definitions are accessible as `.agentflow/roles/af-*/SKILL.md`. This is **not** native Codex skill discovery or automatic subagent spawning. Optional native Codex profiles and skills can later be exposed in `.codex/agents/` and `.agents/skills/`, requiring a separate reviewed installation step. OpenClaw needs its own workspace/bootstrap evaluation; copying the files alone does not register them as an OpenClaw agent.
 
 Before a real project pilot: test activation, pause, resumption and deactivation in your actual Codex IDE environment; check permissions and approval gates.
+
+## Updating an existing installation
+Use `agentflow upgrade --dry-run` followed by `agentflow upgrade` after pausing AgentFlow. Pre-manifest installations require `--accept-legacy`; their root `AGENTS.md` is preserved for manual bootstrap review. Newer installations track framework file hashes with a manifest. Project discovery, state, workspace and unknown files must survive. Backups are retained under `.agentflow-backups/`.
