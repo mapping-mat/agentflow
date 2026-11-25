@@ -27,6 +27,14 @@ def inspect_files(root):
             raise ValueError(f"Symlink not supported for upgrade: {path}")
 
 
+def file_snapshot(root):
+    """Detect edits during staging before swapping the live tree."""
+    return {
+        path.relative_to(root).as_posix(): digest(path.read_bytes())
+        for path in root.rglob("*") if path.is_file()
+    }
+
+
 def manifest_for(root):
     path = root / "manifest.json"
     if not path.exists():
@@ -122,6 +130,8 @@ def plan_upgrade(project, newest, accept_legacy=False, accept_modified=False):
         agents, previous, newest / "AGENTS.md", accept_modified=accept_modified)
     return {
         "project": project, "current": current, "agents": agents,
+        "snapshot": file_snapshot(current),
+        "agents_snapshot": digest(agents.read_bytes()) if agents.exists() else None,
         "previous": previous, "modified": modified,
         "old_managed": old_managed, "new_managed": new_managed,
         "bootstrap": bootstrap, "root_note": note,
@@ -165,11 +175,15 @@ def upgrade(project, dry_run=False, accept_legacy=False, accept_modified=False):
         incoming = newest / ".agentflow"
         old_count = len(info["old_managed"])
         new_count = len(info["new_managed"])
+        incoming_changes = sorted(info["new_managed"] - info["old_managed"])
+        retired = sorted(info["old_managed"] - info["new_managed"])
         summary = (f"Upgrade plan: {old_count} previously managed files, "
                    f"{new_count} incoming framework files. "
                    f"Modified managed files: {len(info['modified'])}. "
                    f"State, discovery, workspace, and other project-owned files preserved. "
-                   f"Root bootstrap: {info['root_note']}.")
+                   f"Root bootstrap: {info['root_note']}. "
+                   f"New framework paths: {incoming_changes or 'none'}. "
+                   f"Retired framework paths: {retired or 'none'}.")
         if dry_run:
             return "DRY RUN (no changes): " + summary
         staged = prepare_tree(info, newest, stage)
@@ -183,10 +197,16 @@ def upgrade(project, dry_run=False, accept_legacy=False, accept_modified=False):
         try:
             # Recheck state/manifest after staging to catch common concurrent edits.
             again = check_project(project, accept_legacy, accept_modified)
-            if again[4] != info["modified"] or (again[3] is None) != (info["previous"] is None):
-                raise RuntimeError("Framework changed during staging; upgrade refused")
+            if (again[4] != info["modified"]
+                    or (again[3] is None) != (info["previous"] is None)
+                    or file_snapshot(info["current"]) != info["snapshot"]
+                    or (digest(info["agents"].read_bytes())
+                        if info["agents"].exists() else None) != info["agents_snapshot"]):
+                raise RuntimeError("Project changed during staging; upgrade refused")
             # Place durable backup outside the replaceable framework directory.
             backup_root = project / ".agentflow-backups"
+            if backup_root.is_symlink() or (backup_root.exists() and not backup_root.is_dir()):
+                raise ValueError("Backup destination is not a regular directory")
             backup_root.mkdir(exist_ok=True)
             stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
             backup = backup_root / stamp
