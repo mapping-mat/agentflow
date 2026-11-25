@@ -1,11 +1,9 @@
-# Codex adapter: suggested v0.1 usage
+# Codex adapter — v0.2 guided bootstrap
 
-- In this standalone scaffold, Codex reads skill folders under `.agents/skills/` and custom subagent TOML files under `.codex/agents/`.
-- The main Codex conversation can exercise Visionary, Experience Designer, Architect, Planner, Orchestrator and Adjudicator as separate **functions**. This does not mechanically isolate those contexts.
-- `af-tactician`, `af-tester` and `af-critic` also have optional custom agent definitions.
-- `AGENTS.md` is concise policy; it does not replace approval controls.
-- **Nothing here installs itself into another repo.** For a pilot, copy only reviewed files, inspect `.codex/config.toml` for conflicts, and establish a separate worktree / permissions policy.
-- Skills and subagents are conventions, not security sandbox settings. A custom agent inherits parent permissions and available MCP servers.
-- Before enablement: inspect current version of Codex IDE multi-agent support and configure permitted shell/file/network access outside these instructions.
+The simplest installation is a generated `.agentflow/` folder plus a carefully merged root `AGENTS.md`; see `bootstrap/README.md`. Codex uses root instructions to locate the Conductor, reads role procedures from `.agentflow/roles/`, and stores mode in `.agentflow/state.json`. **Only explicit developer activation** enables guided workflow mode.
 
-Docs: https://developers.openai.com/codex/subagents and https://developers.openai.com/codex/skills
+This baseline does not register native skill directories or custom subagents; they require discovered paths `.agents/skills/` and `.codex/agents/`. Optionally expose the canonical role files there through a separately reviewed installation procedure (copy or link as appropriate to platform). Do not overwrite other custom agents/skills or `.codex/config.toml`.
+
+The three profiles in this source repository are optional, not required for v0.2 Conductor UX. A main agent using role instructions is not an independently isolated Tester or Adjudicator. Codex subagents inherit parent permissions; configure runtime sandbox, tools, branches, cost and approval controls separately.
+
+Validate actual VS Code extension behavior and session continuity before pilot. Root instruction files do not start background services.
