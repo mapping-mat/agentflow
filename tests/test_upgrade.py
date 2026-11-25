@@ -139,6 +139,23 @@ class UpgradeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "collides"):
                 upgrade(project, dry_run=True)
 
+    def test_concurrent_discovery_edit_refuses_upgrade(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project, af = self.project(tmp)
+            discovery = af / "discovery.md"
+            discovery.write_text("original")
+            import upgrade as upgrade_module
+            prepare = upgrade_module.prepare_tree
+            def concurrent_edit(*args, **kwargs):
+                staged = prepare(*args, **kwargs)
+                discovery.write_text("newer user discovery")
+                return staged
+            with mock.patch("upgrade.prepare_tree", side_effect=concurrent_edit):
+                with self.assertRaisesRegex(RuntimeError, "Project changed during staging"):
+                    upgrade(project)
+            self.assertEqual("newer user discovery", discovery.read_text())
+            self.assertFalse((project / ".agentflow-upgrade.lock").exists())
+
     def test_legacy_symlink_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             project, af = self.project(tmp)
