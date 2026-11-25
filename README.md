@@ -29,7 +29,7 @@ python C:\path\to\agentflow\scripts\install.py init --project .
 
 This initializes **only** `.agentflow/` and `AGENTS.md`. If `AGENTS.md` exists, the installer **appends** a clearly marked bootstrap section and keeps all existing text. It refuses to overwrite any existing `.agentflow/`; rerunning `init` is intentionally a safe refusal, not an upgrade. The install does not activate AgentFlow or execute coding work.
 
-Start a new Codex session in the application directory and say **"Activate AgentFlow"**. Use "Pause AgentFlow", "Resume AgentFlow", or "Deactivate AgentFlow" as needed. The state is persisted in `.agentflow/state.json`. This is not a background process.
+Start a new Codex session in the application directory and say **"Activate AgentFlow"**. The Conductor should inspect the project read-only and begin guided intake **in that same reply** rather than merely showing a status report. Use "Pause AgentFlow", "Resume AgentFlow", or "Deactivate AgentFlow" as needed. The state is persisted in `.agentflow/state.json`. This is not a background process.
 
 ## Alternative: manually build and copy
 ```powershell

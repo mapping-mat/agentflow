@@ -20,7 +20,7 @@ The source repo has `core/`, `.agents/skills/` and tests; generated distribution
 
 ## Invocation
 1. Root `AGENTS.md` always presents lightweight bootstrap guidance.
-2. A user says "Activate AgentFlow"; main coding assistant reads `CONDUCTOR.md`, persists `state.json`, then guides the dialogue.
+2. A user says "Activate AgentFlow"; main coding assistant reads `CONDUCTOR.md`, persists `state.json`, inspects project context read-only, **then asks the first relevant intake question in the same response**. Status-only replies violate EXP-AF-011.
 3. Conductor loads role instructions as needed; roles are not required to be discoverable as native skills in the zero-install baseline.
 4. Developer can pause/resume/deactivate conversationally; state utility has explicit commands for deterministic persistence.
 
